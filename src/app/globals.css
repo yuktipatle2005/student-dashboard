@@ -1,26 +1,81 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #06070a;
+  --foreground: #ffffff;
+  --card: #0f1117;
+  --border: #1b1f2a;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
+  min-height: 100vh;
+  overflow-x: hidden;
   font-family: Arial, Helvetica, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: #6366f1;
+  color: white;
+}
+
+.glow-hover {
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.glow-hover:hover {
+  box-shadow:
+    0 0 30px rgba(99, 102, 241, 0.2),
+    0 0 60px rgba(34, 211, 238, 0.1);
+
+  border-color: rgba(99, 102, 241, 0.3);
+}
+
+body::before {
+  content: "";
+
+  position: fixed;
+  inset: 0;
+
+  background:
+    radial-gradient(
+      circle at top left,
+      rgba(99, 102, 241, 0.15),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at bottom right,
+      rgba(34, 211, 238, 0.1),
+      transparent 30%
+    );
+
+  pointer-events: none;
+  z-index: -1;
+}
+
+body::after {
+  content: "";
+
+  position: fixed;
+  inset: 0;
+
+  background-image: url("/noise.png");
+
+  opacity: 0.03;
+
+  pointer-events: none;
+
+  z-index: -1;
 }
